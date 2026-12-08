@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Oswald", "Cairo", sans-serif;
+    --font-sans: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+    --font-arabic: "Cairo", "Plus Jakarta Sans", sans-serif;
+    --font-signature: "Cormorant Garamond", "Cairo", Georgia, serif;
+  }
+
+  html {
+    background-color: #160509;
+    color: #f4f1f2;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+html[dir="rtl"] .font-display {
+  font-family: var(--font-arabic);
+}
+
+.font-signature {
+  font-family: var(--font-signature);
+}
+
+/* Subtle dark crimson tactical grid pattern */
+.bg-tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(155, 34, 58, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155, 34, 58, 0.16) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Custom sleek dark crimson & gold scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #160509;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5c1726;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a45a;
+}
