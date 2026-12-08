@@ -1,19 +1,34 @@
-
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
 
+const BASE = '/-M.T-William-Hunter-Application/';
+
 export default defineConfig(() => {
   return {
-  base: '/-M.T-William-Hunter-Application/',
-  plugins: [
+    base: BASE,
+    plugins: [
       react(),
       tailwindcss(),
       {
+        // Adds the repo base path to asset paths written like "/assets/..." or "/src/assets/..."
+        name: 'prefix-asset-paths-with-base',
+        enforce: 'pre' as const,
+        transform(code: string, id: string) {
+          if (id.includes('node_modules')) return null;
+          if (!/\.(tsx?|jsx?)$/.test(id)) return null;
+          const next = code.replace(
+            /(["'`])\/(src\/assets|assets)\//g,
+            (_m, quote, dir) => `${quote}${BASE}${dir}/`
+          );
+          return next === code ? null : { code: next, map: null };
+        },
+      },
+      {
         name: 'copy-unbundled-src-assets',
-        apply: 'build',
+        apply: 'build' as const,
         closeBundle(error?: Error): void {
           if (error) return;
 
