@@ -7,8 +7,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/',
-    plugins: [
+  base: '/-M.T-William-Hunter-Application/',
+  plugins: [
       react(),
       tailwindcss(),
       {
